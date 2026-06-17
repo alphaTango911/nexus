@@ -8,7 +8,7 @@ A frontend investigation platform for exploring complex entity relationships, tr
 
 ## Live Demo
 
-🔗 **[nexus-demo.vercel.app](https://nexus-demo.vercel.app)** ← *(update after Vercel deploy)*
+🔗 **[nexus-alphatango911.vercel.app](https://nexus-alphatango911.vercel.app)**
 
 ---
 
