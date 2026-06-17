@@ -1,73 +1,114 @@
-# React + TypeScript + Vite
+# Nexus — AI-Powered Investigation Workbench
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A frontend investigation platform for exploring complex entity relationships, transaction patterns, and AI-generated risk analysis. Built to demonstrate enterprise-grade UX for data-heavy, agentic AI workflows.
 
-Currently, two official plugins are available:
+> No backend. No database. No auth. Just a polished, fully interactive frontend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Live Demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+🔗 **[nexus-demo.vercel.app](https://nexus-demo.vercel.app)** ← *(update after Vercel deploy)*
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## What It Does
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Real-world financial investigation data is messy — inconsistent formats, duplicate entities, missing fields, ambiguous relationships. Nexus takes that raw data and turns it into an actionable investigation interface.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Page | What it shows |
+|---|---|
+| **Investigation Inbox** | All cases ranked by AI risk score, filterable by priority and status |
+| **Case Detail** | Interactive entity relationship graph, transaction timeline, analyst notes |
+| **Entity 360** | Full entity profile with transaction volume charts and risk trend |
+| **AI Analysis Panel** | Streaming AI explanation of why a case or entity is suspicious |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Tech Stack
+
+| Tool | Role |
+|---|---|
+| React + Vite | Frontend framework and build tool |
+| TypeScript | Type safety across all data models |
+| Tailwind CSS | Utility-first styling |
+| shadcn/ui patterns | Component design system |
+| React Flow | Interactive entity relationship graphs |
+| Recharts | Transaction volume and risk trend charts |
+| Claude API | Streaming AI analysis via Anthropic |
+
+---
+
+## Key Features
+
+- **Intentionally messy data** — 20 entities with duplicate records, missing fields, mixed date formats, and typos that mirror real-world data quality issues
+- **60 transactions** across 5 investigative clusters: layering, structuring, crypto, round-tripping, and late-night wire patterns
+- **12 investigation cases** ranging from a $1 test transaction in production to a $3M round-trip scheme
+- **Streaming AI panel** — Claude analyzes each case in real time, word by word
+- **Fully navigable** — every entity links to its 360 profile, every case links to its detail view, related cases cross-link
+
+---
+
+## Running Locally
+
+```bash
+# Clone the repo
+git clone https://github.com/alphaTango911/nexus.git
+cd nexus
+
+# Install dependencies
+npm install
+
+# Optional: add your Anthropic API key for live AI (works without it in demo mode)
+echo "VITE_ANTHROPIC_API_KEY=your_key_here" > .env
+
+# Start the dev server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+> **No API key needed** — the AI panel runs in demo mode with simulated streaming responses if `VITE_ANTHROPIC_API_KEY` is not set.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Project Structure
+
 ```
+src/
+├── data/
+│   ├── cases.ts          # 12 investigation cases
+│   ├── entities.ts       # 20 entities (intentionally messy)
+│   └── transactions.ts   # 60 transactions across 5 risk clusters
+├── pages/
+│   ├── InvestigationInbox.tsx
+│   ├── InvestigationDetail.tsx
+│   └── Entity360.tsx
+├── components/
+│   ├── Sidebar.tsx
+│   └── AIExplainPanel.tsx
+└── hooks/
+    └── useClaudeStream.ts  # Streaming hook for Claude API
+```
+
+---
+
+## Design Decisions
+
+**Why no backend?** The goal was to demonstrate frontend engineering depth — data modelling in TypeScript, complex UI patterns, and AI integration — without infrastructure overhead.
+
+**Why messy data?** Real investigation data has duplicate entities, missing KYC fields, and inconsistent formats. The dataset was designed to reflect this, making the UI's ability to handle edge cases visible.
+
+**Why streaming?** Showing AI reasoning word-by-word rather than all at once makes the human-AI collaboration feel natural. Analysts can start reading while the model is still thinking.
+
+---
+
+## Screenshots
+
+*(Add screenshots after deploy)*
+
+---
+
+## License
+
+MIT
