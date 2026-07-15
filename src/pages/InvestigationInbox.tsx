@@ -1,7 +1,4 @@
 // InvestigationInbox.tsx
-// New concepts introduced here:
-//   useState  — stores values that change (search text, filter selection)
-//   useMemo   — recomputes a derived value only when its inputs change
 
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";

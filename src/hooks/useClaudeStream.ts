@@ -1,10 +1,6 @@
 // useClaudeStream.ts
 // A custom React hook that calls the Claude API and streams the response.
 //
-// New concept — custom hooks:
-// A hook is just a function that starts with "use" and can call other hooks
-// inside it. We extract this logic into its own file so any page can use it
-// without copy-pasting the fetch code.
 
 import { useState, useCallback } from "react";
 

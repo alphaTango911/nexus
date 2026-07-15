@@ -69,7 +69,7 @@ export default function Entity360() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  // ALL hooks must be called before any early returns — React rule
+  // Hooks stay above the early returns (rules of hooks).
   const entity     = id ? getEntityById(id) : undefined;
   const linkedEnts = useMemo(() => entity ? getLinkedEntities(entity.id) : [], [entity]);
   const txs        = useMemo(() => entity ? getTransactionsByEntity(entity.id) : [], [entity]);
@@ -102,7 +102,6 @@ export default function Entity360() {
     }));
   }, [entity?.riskScore]);
 
-  // Early returns AFTER all hooks
   if (!id) return <EntityPicker />;
   if (!entity) {
     return (

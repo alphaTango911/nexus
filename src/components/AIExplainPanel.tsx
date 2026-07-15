@@ -1,6 +1,5 @@
 // AIExplainPanel.tsx
 // A slide-in panel that streams AI analysis for any case or entity.
-// New concept — conditional rendering with animation using Tailwind transitions.
 
 import { useEffect } from "react";
 import { useClaudeStream } from "../hooks/useClaudeStream";
