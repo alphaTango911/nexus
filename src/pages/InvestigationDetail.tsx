@@ -1,8 +1,4 @@
 // InvestigationDetail.tsx
-// New concepts here:
-//   useParams   — reads the :id variable from the URL e.g. /case/CASE-001
-//   useCallback — memoizes a function so it isn't recreated every render
-//   ReactFlow   — third-party library for interactive node graphs
 
 import { useMemo, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
@@ -61,15 +57,11 @@ function statusBadge(s: Case["status"]) {
 }
 
 // ─── custom React Flow node ─────────────────────────────────────────────────
-// React Flow lets you define your own node appearance.
-// "data" is whatever we pass in when building the nodes array.
 function EntityNode({ data }: { data: { entity: Entity } }) {
   const { entity } = data;
   const colors = riskColor(entity.riskLevel);
 
   return (
-    // Handle = the connection point on the node
-    // Position.Left/Right = where the connector dot appears
     <>
       <Handle type="target" position={Position.Left} style={{ opacity: 0 }} />
       <div
@@ -113,9 +105,6 @@ const nodeTypes: NodeTypes = { entityNode: EntityNode };
 
 // ─── build graph nodes + edges from entity IDs ──────────────────────────────
 // This converts our flat entity data into the shape React Flow needs.
-// React Flow expects:
-//   nodes: [{ id, type, position: {x,y}, data }]
-//   edges: [{ id, source, target }]
 function buildGraph(entityIds: string[]) {
   const nodes: Node[] = [];
   const edges: Edge[] = [];
@@ -163,8 +152,6 @@ function buildGraph(entityIds: string[]) {
 
 // ─── main component ─────────────────────────────────────────────────────────
 export default function InvestigationDetail() {
-  // useParams reads variables from the URL.
-  // Our route is /case/:id — so params.id = "CASE-001"
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 const [aiOpen, setAiOpen] = useState(false);

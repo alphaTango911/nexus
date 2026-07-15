@@ -1,32 +1,16 @@
-// Sidebar.tsx
-// This is a React component — a function that returns UI (JSX).
-// JSX looks like HTML but it's actually JavaScript. React converts it
-// into real browser elements.
+// Sidebar.tsx — app shell navigation.
 
 import { NavLink } from "react-router-dom";
-// NavLink is like a normal <a> tag but it knows about React Router.
-// It automatically adds an "active" class when its URL matches the current page.
 
 // ─── nav items ─────────────────────────────────────────────────────────────
-// This is a plain JavaScript array. Each object describes one nav link.
-// "to" is the URL path. "label" is what we show. "icon" is a CSS class
-// from the Lucide icon library.
 const navItems = [
   { to: "/",        label: "Inbox",        icon: "📥" },
   { to: "/entity",  label: "Entity 360",   icon: "🔍" },
 ];
 
 // ─── component ─────────────────────────────────────────────────────────────
-// A component is just a function that returns JSX.
-// The name must start with a capital letter — that's how React tells
-// components apart from regular HTML tags.
 export default function Sidebar() {
   return (
-    // The outer div is the sidebar container.
-    // className is how you add CSS classes in JSX (can't use "class" — that's
-    // a reserved JavaScript word).
-    // Tailwind classes: w-56 = width 224px, h-screen = full viewport height,
-    // flex flex-col = stack children vertically, border-r = right border.
     <div className="w-56 h-screen flex flex-col border-r border-gray-200 bg-white fixed left-0 top-0 z-10">
 
       {/* ── Logo / brand ── */}
@@ -60,9 +44,6 @@ export default function Sidebar() {
             key={item.to}
             to={item.to}
             end={item.to === "/"}
-            // className can be a function when using NavLink.
-            // It receives { isActive } and we use it to change styles
-            // depending on whether this link matches the current URL.
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
                 isActive

@@ -70,6 +70,8 @@ Open [http://localhost:5173](http://localhost:5173)
 
 > **No API key needed** — the AI panel runs in demo mode with simulated streaming responses if `VITE_ANTHROPIC_API_KEY` is not set.
 
+> **Security note:** browser-direct API calls (`anthropic-dangerous-direct-browser-access`) are a deliberate demo shortcut — a `VITE_`-prefixed key ships to the client bundle. The production path is a thin serverless proxy that keeps the key server-side. Demo mode is the default for exactly this reason.
+
 ---
 
 ## Project Structure
@@ -103,11 +105,15 @@ src/
 
 ---
 
-## Screenshots
+## Limitations & Production Path
 
-*(Add screenshots after deploy)*
+This is a frontend exploration, deliberately scoped. Serving a real institution would require, in priority order:
 
----
+1. **Server-side API access** — a thin proxy so no key ever reaches the browser
+2. **Auth + RBAC** — analyst / reviewer / admin roles; investigation UIs are permission-heavy by nature
+3. **Evidence-linked AI claims + decision capture** — every AI statement cites specific transaction IDs, and the analyst's agree/disagree (with reason) is logged. This is the accountability handshake — the next iteration of this project
+4. **Immutable audit trail** — every view, edit, and AI interaction recorded for regulatory defensibility
+5. **Calibrated confidence** — risk scores here are fixtures; production scores must be validated so that "80" is right ~80% of the time, or numbers shouldn't be shown at all
 
 ## License
 
