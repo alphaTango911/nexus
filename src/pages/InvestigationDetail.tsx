@@ -155,6 +155,26 @@ export default function InvestigationDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 const [aiOpen, setAiOpen] = useState(false);
+  // Evidence citation → highlight the cited transaction row for a moment
+  const [citedTx, setCitedTx] = useState<string | null>(null);
+  // Bumped when the analyst logs a decision, so the notes list re-renders
+  const [, setNotesVersion] = useState(0);
+
+  const [citeAnnounce, setCiteAnnounce] = useState("");
+
+  const handleCite = (txId: string) => {
+    setCitedTx(null); // restart the animation even for the same row
+    requestAnimationFrame(() => {
+      setCitedTx(txId);
+      const row = document.getElementById(`tx-row-${txId}`);
+      row?.scrollIntoView({ behavior: "smooth", block: "center" });
+      // Move real focus to the row so screen-reader position follows the
+      // evidence — a visual highlight alone is invisible to non-sighted users.
+      (row as HTMLElement | null)?.focus({ preventScroll: true });
+      setCiteAnnounce(`Transaction ${txId} highlighted in the table.`);
+    });
+    window.setTimeout(() => setCitedTx((cur) => (cur === txId ? null : cur)), 2000);
+  };
 
   // Look up the case from our data file
   const caseData = id ? getCaseById(id) : undefined;
@@ -221,6 +241,8 @@ const [aiOpen, setAiOpen] = useState(false);
         onClose={() => setAiOpen(false)}
         subject={caseData}
         type="case"
+        onCite={handleCite}
+        onDecision={() => setNotesVersion((v) => v + 1)}
         />
 
       {/* ── Two column layout: graph + description ── */}
@@ -299,6 +321,7 @@ const [aiOpen, setAiOpen] = useState(false);
         <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
           <p className="text-xs font-medium text-gray-400 uppercase tracking-wider">
             Transactions · {txs.length} records
+            <span aria-live="polite" className="sr-only">{citeAnnounce}</span>
           </p>
           <p className="text-[11px] text-gray-400">
             {txs.filter((t) => t.flagged).length} flagged
@@ -310,13 +333,16 @@ const [aiOpen, setAiOpen] = useState(false);
             <div key={h} className="px-3 py-2 text-[10px] font-medium text-gray-400 uppercase tracking-wider">{h}</div>
           ))}
         </div>
-        {txs.map((tx) => {
+        {txs.map((tx, i) => {
           const from = getEntityById(tx.fromId);
           const to   = getEntityById(tx.toId);
           return (
             <div
               key={tx.id}
-              className={`grid grid-cols-[90px_1fr_1fr_110px_90px_80px] border-b border-gray-50 items-center text-xs ${tx.flagged ? "bg-red-50/30" : ""}`}
+              id={`tx-row-${tx.id}`}
+              tabIndex={-1}
+              style={{ animationDelay: `${Math.min(i * 30, 300)}ms` }}
+              className={`fade-in-up grid grid-cols-[90px_1fr_1fr_110px_90px_80px] border-b border-gray-50 items-center text-xs transition-colors ${tx.flagged ? "bg-red-50/30" : ""} ${citedTx === tx.id ? "cite-highlight" : ""}`}
             >
               <div className="px-3 py-2.5 font-mono text-gray-500">{tx.id}</div>
               <div className="px-3 py-2.5 text-gray-700 truncate">{from?.name ?? tx.fromId}</div>
