@@ -105,18 +105,19 @@ export default function InvestigationInbox() {
           <input
             type="text"
             placeholder="Search cases or IDs..."
+            aria-label="Search cases"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="flex-1 text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 outline-none focus:border-blue-300"
           />
-          <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value as CasePriority | "all")} className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 outline-none">
+          <select aria-label="Filter by priority" value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value as CasePriority | "all")} className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 outline-none">
             <option value="all">All priorities</option>
             <option value="critical">Critical</option>
             <option value="high">High</option>
             <option value="medium">Medium</option>
             <option value="low">Low</option>
           </select>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as CaseStatus | "all")} className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 outline-none">
+          <select aria-label="Filter by status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as CaseStatus | "all")} className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 outline-none">
             <option value="all">All statuses</option>
             <option value="open">Open</option>
             <option value="under_review">Under review</option>
@@ -124,12 +125,17 @@ export default function InvestigationInbox() {
             <option value="pending_info">Pending info</option>
             <option value="closed_no_action">Closed</option>
           </select>
-          <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 outline-none">
+          <select aria-label="Sort cases" value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)} className="text-sm bg-gray-50 border border-gray-200 rounded-lg px-3 py-2 outline-none">
             <option value="riskScore">Sort: Risk score</option>
             <option value="createdAt">Sort: Newest</option>
             <option value="dueBy">Sort: Due date</option>
           </select>
           <span className="text-xs text-gray-400 whitespace-nowrap">{filteredCases.length} of {cases.length}</span>
+          {/* Screen-reader announcement — filters and sorting rerender the list
+              silently otherwise (the classic dense-table failure). */}
+          <span aria-live="polite" className="sr-only">
+            {filteredCases.length} cases shown, sorted by {sortBy === "riskScore" ? "risk score" : sortBy === "createdAt" ? "newest" : "due date"}
+          </span>
         </div>
 
         <div className="grid grid-cols-[2fr_90px_120px_130px_100px_80px] bg-gray-50 border-b border-gray-100">
@@ -141,11 +147,21 @@ export default function InvestigationInbox() {
         {filteredCases.length === 0 ? (
           <div className="text-center py-16 text-sm text-gray-400">No cases match your filters</div>
         ) : (
-          filteredCases.map((c: Case) => (
+          filteredCases.map((c: Case, i: number) => (
             <div
               key={c.id}
+              role="link"
+              tabIndex={0}
+              aria-label={`Open case ${c.id}: ${c.title}, priority ${c.priority}, risk score ${c.riskScore}`}
               onClick={() => navigate(`/case/${c.id}`)}
-              className="grid grid-cols-[2fr_90px_120px_130px_100px_80px] border-b border-gray-50 hover:bg-blue-50/40 cursor-pointer transition-colors items-center"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  navigate(`/case/${c.id}`);
+                }
+              }}
+              style={{ animationDelay: `${Math.min(i * 35, 380)}ms` }}
+              className="fade-in-up grid grid-cols-[2fr_90px_120px_130px_100px_80px] border-b border-gray-50 hover:bg-blue-50/40 cursor-pointer transition-colors items-center outline-none focus-visible:bg-blue-50/60 focus-visible:shadow-[inset_0_0_0_2px_rgb(96,165,250)]"
             >
               <div className="px-4 py-3">
                 <div className="text-sm font-medium text-gray-900 leading-tight">{c.title}</div>

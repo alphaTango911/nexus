@@ -45,6 +45,10 @@ Real-world financial investigation data is messy — inconsistent formats, dupli
 - **60 transactions** across 5 investigative clusters: layering, structuring, crypto, round-tripping, and late-night wire patterns
 - **12 investigation cases** ranging from a $1 test transaction in production to a $3M round-trip scheme
 - **Streaming AI panel** — Claude analyzes each case in real time, word by word
+- **Evidence citations** — the AI's claims cite transaction IDs; clicking a citation highlights the row in the transaction table, so every conclusion is one click from its evidence
+- **Analyst decision capture (the accountability handshake)** — every analysis ends with a required Agree / Disagree / Needs-info decision; disagreements require a reason, and the decision is timestamped and written into the case notes. AI recommends; the human commits — and the judgment becomes part of the record
+- **Micro-interactions with restraint** — staggered list entrances, evidence-highlight rings, decision confirmations; all motion respects `prefers-reduced-motion`
+- **Accessible by intent, not accident** — case rows are keyboard-operable with visible focus states; the AI panel is a proper dialog (focus moves in on open, returns to the trigger on close, Escape closes); filter/sort changes and streaming state are announced via live regions; citation clicks move real focus to the evidence row so screen-reader position follows the highlight
 - **Fully navigable** — every entity links to its 360 profile, every case links to its detail view, related cases cross-link
 
 ---
@@ -111,9 +115,10 @@ This is a frontend exploration, deliberately scoped. Serving a real institution 
 
 1. **Server-side API access** — a thin proxy so no key ever reaches the browser
 2. **Auth + RBAC** — analyst / reviewer / admin roles; investigation UIs are permission-heavy by nature
-3. **Evidence-linked AI claims + decision capture** — every AI statement cites specific transaction IDs, and the analyst's agree/disagree (with reason) is logged. This is the accountability handshake — the next iteration of this project
+3. **Server-side decision persistence** — the accountability handshake (evidence citations + logged analyst decisions) now exists in the UI; production needs it persisted server-side as an immutable record rather than in-memory per session
 4. **Immutable audit trail** — every view, edit, and AI interaction recorded for regulatory defensibility
 5. **Calibrated confidence** — risk scores here are fixtures; production scores must be validated so that "80" is right ~80% of the time, or numbers shouldn't be shown at all
+6. **Full ARIA table semantics + focus trap** — rows are operable and announced, but the grids don't yet expose `role="table"/row/columnheader"` structure, and the dialog manages focus without a hard trap loop; both are on the production path
 
 ## License
 

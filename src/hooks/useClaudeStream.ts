@@ -100,16 +100,16 @@ function getMockResponse(prompt: string): string {
 
 This case exhibits a classic three-stage money laundering pattern:
 
-**Stage 1 — Placement:** Arjun Mehra introduced $1M into the financial system via two wire transfers to Meridian Capital Partners (Cayman Islands) within 48 hours. The split across two transactions ($490K and $510K) is deliberate structuring to avoid a single large-amount flag.
+**Stage 1 — Placement:** Arjun Mehra introduced $1M into the financial system via two wire transfers to Meridian Capital Partners (Cayman Islands) within 48 hours [TX-0001] [TX-0002]. The split across two transactions ($490K and $510K) is deliberate structuring to avoid a single large-amount flag.
 
-**Stage 2 — Layering:** Meridian Capital immediately forwarded $980K to Voltex Trading LLC in Dubai — a company with no verifiable business activity. This offshore hop breaks the audit trail.
+**Stage 2 — Layering:** Meridian Capital immediately forwarded $980K to Voltex Trading LLC in Dubai [TX-0003] — a company with no verifiable business activity. This offshore hop breaks the audit trail.
 
 **Stage 3 — Integration:** Funds reaching Voltex are at risk of integration into real estate or trade finance, obscuring their origin permanently.
 
 **Key red flags:**
-- Rapid succession transfers (48-hour window)
+- Rapid succession transfers within a 48-hour window [TX-0001] [TX-0002]
 - Offshore shell with no employees or business activity
-- Immediate forwarding of near-total received amount
+- Immediate forwarding of near-total received amount [TX-0003]
 - Probable duplicate entity (ENT-001 / ENT-009)
 
 **Recommendation:** File SAR immediately. Freeze outbound wires from ENT-005. Request correspondent bank records for the Sep 2–6 window.`;
@@ -123,8 +123,8 @@ This case represents one of the highest-risk patterns in the dataset.
 **Pattern identified:** Stablecoin-to-Bitcoin conversion via unidentified wallet — a classic technique to obscure the origin of funds using the pseudonymity of cryptocurrency.
 
 **Timeline:**
-- 00:01 — $1.5M USDT sent from Crystal Bay Holdings to Unknown Beneficiary
-- 02:14 — $1.49M returned as BTC to Meridian Capital Partners
+- 00:01 — $1.5M USDT sent from Crystal Bay Holdings to Unknown Beneficiary [TX-0010]
+- 02:14 — $1.49M returned as BTC to Meridian Capital Partners [TX-0011]
 
 The 2-hour turnaround and near-identical amounts confirm this is not a coincidence. The wallet address (0x7f3a...c91b) has been traced to a non-custodial mixer, making ultimate beneficiary identification extremely difficult without specialist chain analysis.
 
